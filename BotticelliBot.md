@@ -1,6 +1,4 @@
-# BotticelliBot
-
-a nascent twitter bot
+A nascent twitter bot
 
 ## The plan
 
