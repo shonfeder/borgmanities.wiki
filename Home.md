@@ -1,5 +1,8 @@
 # Borgmanities
 
-Explaining and planning our project(s):
+Explaining and planning project(s):
 
-- [BotticelliBot](https://github.com/aBathologist/borgmanities/wiki/BotticelliBot)
+- [[BotticelliBot|BotticelliBot]]
+
+
+[[test|wehre does this go]]
