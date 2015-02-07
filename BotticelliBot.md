@@ -1,4 +1,4 @@
-A nascent twitter bot
+A nascent twitter bot: [@BotticelliBot](https://twitter.com/BotticelliBot)
 
 ## The plan
 
