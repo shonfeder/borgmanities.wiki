@@ -1,14 +1,28 @@
-A nascent twitter bot: [@BotticelliBot](https://twitter.com/BotticelliBot)
+[@BotticelliBot](https://twitter.com/BotticelliBot) is a nascent humanist twitter bot.  It is a 95% Haskell—5% Python blend. At the moment it's actions are limited to assembling strings reminiscent of academic (humanities) paper titles. It gathers its material from fragments of WordNet definitions (via [WordsApi](https://www.wordsapi.com/)) and the murmuring of Twitter. It Tweets autonomously twice a day.
 
-## The plan
+BotticelliBot has currently been running uncurated and uncorrected since February 11th, 2014.
 
-A humanist twitter bot.  At the moment, we're trying to write it in Haskell, using [WordsApi](https://www.wordsapi.com/).
-
-## Features under development:
+## Features:
 
 ### Humanities Paper Title Generator ###
 
-#### Alogrithm sketch (jw):
+#### The basic algorithm:
+
+1. Select a hashtag,`randHashtag`, from a curated list of hashtags.
+1. Search Twitter for `randHashtag`.
+1. Select a the first noun, `seedNoun`, from the results of (2).
+1. Quary WordsApi for `definitions` of the `seedNoun`.
+1. If `definitions` contains other multiple usages that are nouns, and those have at least one sub- or super-type relation, then proceed; or else back to (1).
+1. Select the first definition, `d1` from, `definitions`.
+1. Select a random super- or sub-type, `typeVariant`, from the rest of `definitions`.
+1. Select a rand preposition, `randPrep`, form a curated list of prepositions.
+1. Search twitter for the exact phrase, `searchTerm` formed by `typeVariant` ++ " " ++ `randPrep`.
+1. Select the words following `searchTerm`, up to and including the first noun. This is referred to as the `complement`.
+1. Check the `compliment` against a list of racist, misogynistic, or otherwise vile terms. If it is free of all terms on the list, proceed; or else, go back to (1).  
+1. Form `title` thus; `d1 ++ ": " ++ typeVariant ++ randPrep ++ complement` (with some cleaning and formating).
+1. if the number of characters in `title` < 141, then tweet `title`, or else go back to (1)
+
+#### Initial alogrithm sketch by [@KitLiterate](https://github.com/KitLiterate):
 
 1. pick the first noun (`seedNoun`) that occurs in the most recent tweet in a set of `hashtags` we prepopulate
 2. run it through the "has types" of the Words API
@@ -51,22 +65,11 @@ input resources:
 - wordsapi search of `seedNoun`             -> `definitions`
 - twitter search of `seedNoun` + `randPrep` -> `complement`
 
-Algorithm:
-
-1. *Pure* : Select `randHashtag` from `hashtags`
-1. *IO*   : Select `seedNoun` from twitter search of `randHashtag`
-1. *IO*   : Get wordsApi `definitions` of `seedNoun`
-1. *Pure* : Select `d1` from `definitions`
-1. *Pure* : Select random `typeVariant` from `definitions`
-1. *Pure* : Pluralize or prepend "the" to `typeVariant`
-1. *Pure* : `title = (titleCase . unwords) [d1 ++ ":", typeVariant, randPrep, complement]`
-1. *Pure* : `msg = "About to publish an article: " ++ "\"" ++ title ++ "\"."`
-1. *IO*   : `if charCount title < 141 then tweet msg else do (1)`
 
 Self-awareness:
 
 - Maintain list of past seed nouns, lest it repeat itself.
-- Blacklist, lest it be an evil POS.
+- List of censured terms, lest it be an evil POS.
 
 ##### Examples:
 
@@ -92,6 +95,7 @@ result: "A Good Fellow: the Firebrick in the Mail"
 result: "The Body of Members of an Organization: Relationships Through
 Our Health Care"
 
+---
 
 ## Feature Ideas
 
