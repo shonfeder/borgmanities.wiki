@@ -1,6 +1,6 @@
 [@BotticelliBot](https://twitter.com/BotticelliBot) is a nascent humanist twitter bot.  It is a 95% Haskell-5% Python blend. At the moment its activity is limited to assembling strings reminiscent of academic (humanities) paper titles. It gathers its material from fragments of WordNet definitions (via [WordsApi](https://www.wordsapi.com/)) and the murmuring of Twitter. It Tweets autonomously twice a day.
 
-BotticelliBot has currently been running uncurated and uncorrected since February 11th, 2015.
+BotticelliBot ran uncurated and uncorrected between February 11th and March 18th, 2015, at which point it was exceeding its quota of free requests to WordsApi. It is currently paused while we work out a new solution for its database needs. 
 
 ## Features:
 
